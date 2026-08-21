@@ -384,21 +384,9 @@ export default function App() {
   };
 
   const deleteRecipe = (id) => {
-    Alert.alert("Delete Recipe", "Are you sure you want to delete this recipe?", [
-      {
-        text: "Cancel",
-        style: "cancel",
-      },
-      {
-        text: "Delete",
-        style: "destructive",
-        onPress: () => {
-          setMyRecipes((old) => old.filter((item) => item.id !== id));
-          setFavorites((old) => old.filter((favoriteId) => favoriteId !== id));
-        },
-      },
-    ]);
-  };
+  setMyRecipes((old) => old.filter((item) => item.id !== id));
+  setFavorites((old) => old.filter((favoriteId) => favoriteId !== id));
+};
 
   const toggleFavorite = (id) => {
     setFavorites((old) =>
